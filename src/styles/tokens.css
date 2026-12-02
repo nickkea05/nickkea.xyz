@@ -1,0 +1,259 @@
+﻿/*
+ * Design tokens. Neutral and swappable: nothing here is the brand.
+ * This is the only file allowed to contain raw color values.
+ * Themes resolve on <html data-theme="light|dark">, set before first paint by the script in index.html.
+ */
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: oklch(0.985 0 0);
+  --surface-1: oklch(1 0 0);
+  --surface-2: oklch(0.962 0 0);
+  --fg: oklch(0.18 0 0);
+  --fg-secondary: oklch(0.18 0 0 / 0.7);
+  --fg-tertiary: oklch(0.18 0 0 / 0.54);
+  --separator: oklch(0.18 0 0 / 0.11);
+  /* The faint grid behind the top of each page. */
+  --grid-line: oklch(0.18 0 0 / 0.045);
+  --accent: oklch(0.55 0.17 255);
+  /* Price direction in market data. Nowhere else. */
+  --positive: oklch(0.56 0.14 152);
+  --negative: oklch(0.57 0.19 27);
+  /* Unused. Reserved for the later golf heritage layer. */
+  --reserved-heritage: oklch(0.45 0.06 150);
+
+  /* What shows behind a receded layer. */
+  --focus-ring: oklch(0.55 0.17 255 / 0.6);
+  --selection: oklch(0.55 0.17 255 / 0.18);
+
+  --material-thin: oklch(1 0 0 / 0.56);
+  --material-regular: oklch(1 0 0 / 0.72);
+  --material-thick: oklch(0.99 0 0 / 0.92);
+  --material-highlight: oklch(1 0 0 / 0.7);
+  --material-edge: oklch(0 0 0 / 0.06);
+
+  --float-shadow:
+    0 0.5px 1px oklch(0 0 0 / 0.04), 0 4px 12px oklch(0 0 0 / 0.05), 0 18px 48px oklch(0 0 0 / 0.08);
+  --float-shadow-lg:
+    0 1px 2px oklch(0 0 0 / 0.04), 0 8px 24px oklch(0 0 0 / 0.07), 0 32px 80px oklch(0 0 0 / 0.12);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: oklch(0.145 0 0);
+  --surface-1: oklch(0.19 0 0);
+  --surface-2: oklch(0.235 0 0);
+  --fg: oklch(0.97 0 0);
+  --fg-secondary: oklch(0.97 0 0 / 0.68);
+  --fg-tertiary: oklch(0.97 0 0 / 0.5);
+  --separator: oklch(0.97 0 0 / 0.12);
+  --grid-line: oklch(0.97 0 0 / 0.04);
+  --accent: oklch(0.72 0.14 255);
+  --positive: oklch(0.76 0.15 152);
+  --negative: oklch(0.71 0.17 25);
+  --reserved-heritage: oklch(0.7 0.07 150);
+
+  --focus-ring: oklch(0.72 0.14 255 / 0.65);
+  --selection: oklch(0.72 0.14 255 / 0.28);
+
+  --material-thin: oklch(0.22 0 0 / 0.5);
+  --material-regular: oklch(0.22 0 0 / 0.66);
+  --material-thick: oklch(0.2 0 0 / 0.9);
+  --material-highlight: oklch(1 0 0 / 0.1);
+  --material-edge: oklch(0 0 0 / 0.4);
+
+  --float-shadow:
+    0 0.5px 1px oklch(0 0 0 / 0.3), 0 4px 12px oklch(0 0 0 / 0.3), 0 18px 48px oklch(0 0 0 / 0.4);
+  --float-shadow-lg:
+    0 1px 2px oklch(0 0 0 / 0.3), 0 8px 24px oklch(0 0 0 / 0.35), 0 32px 80px oklch(0 0 0 / 0.5);
+}
+
+/* The Cadi growth dashboard (src/lab/growth): one colour per metric, in both themes. */
+[data-growth] {
+  --g-users: oklch(0.6 0.15 152);
+  --g-ratings: oklch(0.56 0.17 255);
+  --g-rounds: oklch(0.7 0.15 70);
+  --g-tiktok: oklch(0.62 0.12 205);
+  --g-instagram: oklch(0.6 0.2 355);
+  --g-active: oklch(0.55 0.18 295);
+  --g-views: oklch(0.62 0.12 205);
+  --g-tt-views: oklch(0.62 0.19 30);
+  --g-tt-posts: oklch(0.5 0.03 250);
+  --g-ig-views: oklch(0.55 0.17 325);
+  --g-positive-soft: oklch(0.56 0.14 152 / 0.12);
+  --g-negative-soft: oklch(0.57 0.19 27 / 0.12);
+  --g-neutral-soft: oklch(0.18 0 0 / 0.06);
+
+  /* Raised cards on a slightly cooler canvas: a faint top-down sheen, a lit top edge, a soft drop. */
+  --g-canvas: oklch(0.968 0.003 250);
+  --g-card: linear-gradient(to bottom, oklch(1 0 0), oklch(0.988 0.002 250));
+  --g-card-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.9), 0 0 0 var(--hairline) oklch(0.2 0.01 250 / 0.09),
+    0 1px 2px oklch(0.2 0.01 250 / 0.05), 0 6px 16px -4px oklch(0.2 0.01 250 / 0.08);
+}
+
+[data-theme='dark'] [data-growth] {
+  --g-users: oklch(0.78 0.15 152);
+  --g-ratings: oklch(0.72 0.14 255);
+  --g-rounds: oklch(0.82 0.13 75);
+  --g-tiktok: oklch(0.8 0.11 205);
+  --g-instagram: oklch(0.72 0.17 355);
+  --g-active: oklch(0.72 0.15 295);
+  --g-views: oklch(0.8 0.11 205);
+  --g-tt-views: oklch(0.74 0.16 35);
+  --g-tt-posts: oklch(0.72 0.02 250);
+  --g-ig-views: oklch(0.72 0.15 325);
+  --g-positive-soft: oklch(0.76 0.15 152 / 0.16);
+  --g-negative-soft: oklch(0.71 0.17 25 / 0.16);
+  --g-neutral-soft: oklch(0.97 0 0 / 0.08);
+
+  --g-canvas: oklch(0.13 0.003 250);
+  --g-card: linear-gradient(to bottom, oklch(0.205 0.004 250), oklch(0.178 0.004 250));
+  --g-card-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.07), 0 0 0 var(--hairline) oklch(1 0 0 / 0.07),
+    0 1px 2px oklch(0 0 0 / 0.4), 0 10px 28px -8px oklch(0 0 0 / 0.55);
+}
+
+:root {
+  /* Data panels: squarer than app-style cards. */
+  --r-xs: 4px;
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 28px;
+  --r-pill: 999px;
+
+  --material-thin-blur: blur(16px) saturate(160%);
+  --material-regular-blur: blur(24px) saturate(180%);
+  --material-thick-blur: blur(40px) saturate(180%);
+
+  --hairline: 1px;
+  --measure: 65ch;
+  --gutter: max(
+    clamp(1.25rem, 0.75rem + 2.5vw, 3rem),
+    env(safe-area-inset-left, 0px),
+    env(safe-area-inset-right, 0px)
+  );
+
+  /* The phone frame around app screenshots: the same hardware in either theme. */
+  --device-bezel: oklch(0.11 0 0);
+  --device-island: oklch(0.04 0 0);
+  --device-rim: oklch(0.43 0.006 250);
+  --device-rim-light: oklch(0.66 0.005 250);
+  --device-rim-dark: oklch(0.27 0.006 250);
+  --device-shadow: oklch(0 0 0 / 0.18);
+
+  --duration-press: 160ms;
+  --duration-fast: 200ms;
+  --duration-base: 260ms;
+}
+
+/* A squircle reads smaller than a round corner of the same radius, so radii scale up to match. */
+@supports (corner-shape: squircle) {
+  :root {
+    --r-sm: calc(10px * 1.6);
+    --r-md: calc(16px * 1.6);
+    --r-lg: calc(28px * 1.6);
+  }
+}
+
+@media (min-resolution: 2dppx) {
+  :root {
+    --hairline: 0.5px;
+  }
+}
+
+@theme inline {
+  /* Strict system: drop Tailwind's default palette, type scale and radii. */
+  --color-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --font-*: initial;
+
+  --color-bg: var(--bg);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-fg-secondary: var(--fg-secondary);
+  --color-fg-tertiary: var(--fg-tertiary);
+  --color-separator: var(--separator);
+  --color-accent: var(--accent);
+  --color-positive: var(--positive);
+  --color-negative: var(--negative);
+  --color-reserved-heritage: var(--reserved-heritage);
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --radius-xs: var(--r-xs);
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--r-md);
+  --radius-lg: var(--r-lg);
+  --radius-pill: var(--r-pill);
+
+  --shadow-float: var(--float-shadow);
+  --shadow-float-lg: var(--float-shadow-lg);
+}
+
+@theme static {
+  /* Placeholders. Swap the families when the brand exists. */
+  --font-sans:
+    'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    /* Geist has no CJK; name one face so kanji and kana don't fall back to different fonts. */
+      'Hiragino Sans',
+    'Yu Gothic UI', 'Microsoft YaHei UI', 'Noto Sans CJK JP', sans-serif;
+  /* Names and titles only. Optical size follows font size on its own. */
+  --font-display: 'Bricolage Grotesque Variable', var(--font-sans);
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/*
+ * Type roles, mirroring Apple's text styles.
+ * Tracking tightens as size grows; small sizes open up slightly.
+ */
+@theme {
+  --text-display: clamp(2.5rem, 1.75rem + 3.2vw, 4.5rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.035em;
+  --text-display--font-weight: 600;
+
+  --text-title-1: clamp(1.875rem, 1.5rem + 1.6vw, 2.75rem);
+  --text-title-1--line-height: 1.08;
+  --text-title-1--letter-spacing: -0.028em;
+  --text-title-1--font-weight: 600;
+
+  --text-title-2: clamp(1.375rem, 1.25rem + 0.55vw, 1.75rem);
+  --text-title-2--line-height: 1.2;
+  --text-title-2--letter-spacing: -0.02em;
+  --text-title-2--font-weight: 600;
+
+  --text-headline: 1.0625rem;
+  --text-headline--line-height: 1.4;
+  --text-headline--letter-spacing: -0.01em;
+  --text-headline--font-weight: 600;
+
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-body--letter-spacing: 0em;
+  --text-body--font-weight: 400;
+
+  --text-callout: 0.9375rem;
+  --text-callout--line-height: 1.5;
+  --text-callout--letter-spacing: 0em;
+  --text-callout--font-weight: 400;
+
+  --text-footnote: 0.8125rem;
+  --text-footnote--line-height: 1.4;
+  --text-footnote--letter-spacing: 0.006em;
+  --text-footnote--font-weight: 400;
+
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.35;
+  --text-caption--letter-spacing: 0.014em;
+  --text-caption--font-weight: 500;
+}

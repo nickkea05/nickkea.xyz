@@ -1,0 +1,22 @@
+{
+  "tags": ["sound", "golf", "objects", "art", "play"],
+  "items": [
+    { "title": "anotr", "tag": "sound", "note": "the blueprint.", "visibility": "public" },
+    { "title": "keinemusik", "tag": "sound", "note": "on repeat.", "visibility": "public" },
+    { "title": "rampa", "tag": "sound", "note": "", "visibility": "public" },
+    {
+      "title": "maison margiela gats",
+      "tag": "objects",
+      "note": "the only sneaker that needs no argument.",
+      "visibility": "public"
+    },
+    {
+      "title": "werner bronkhorst",
+      "tag": "art",
+      "note": "tiny people, huge brushstrokes.",
+      "visibility": "public"
+    },
+    { "title": "padel", "tag": "play", "note": "a few times a week.", "visibility": "public" },
+    { "title": "pebble beach", "tag": "golf", "note": "next on the list.", "visibility": "public" }
+  ]
+}

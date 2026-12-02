@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="data:," />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title></title>
+    <script>
+      // Resolve the theme before first paint. Keep in sync with src/lib/theme.ts.
+      ;(function () {
+        var pref = 'system'
+        try {
+          pref = localStorage.getItem('theme') || 'system'
+        } catch (e) {}
+        var dark =
+          pref === 'dark' ||
+          (pref !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+      })()
+    </script>
+    <script>
+      // If the app's own script never arrives, say so instead of leaving a blank page.
+      addEventListener(
+        'error',
+        function (event) {
+          var el = event.target
+          if (!el || el.tagName !== 'SCRIPT' || el.src.indexOf(location.origin) !== 0) return
+          var root = document.getElementById('root')
+          if (!root || root.childElementCount) return
+          root.innerHTML =
+            '<p style="font:15px/1.5 system-ui,sans-serif;padding:2.5rem 1.5rem">' +
+            'this didn\u2019t load. <a href="" style="color:inherit">try again</a></p>'
+        },
+        true,
+      )
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

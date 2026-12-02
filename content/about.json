@@ -1,0 +1,22 @@
+{
+  "intro": [
+    "cs + econ at vanderbilt, class of '27. from new york, building out of nashville for now.",
+    "i've been on-chain for years, trading and building, mostly learning that every market is just a conversation about what people believe, settled in real time.",
+    "right now i'm applying that to golf. i co-founded cadi, a taste app built on a simple idea: where you've played is a kind of social currency, and nobody has built the ledger for it."
+  ],
+  "now": [
+    {
+      "text": "shipping cadi.",
+      "link": { "label": "cadigolf.app", "url": "https://cadigolf.app" }
+    },
+    { "text": "dcaing $hype.", "post": "crypto-isnt-dead" },
+    "graduating in may."
+  ],
+  "personal": [
+    "12.4 handicap golf",
+    "1800 rapid chess",
+    "intermediate padel",
+    "djing on an alpha theta xdj az"
+  ],
+  "visibility": "public"
+}

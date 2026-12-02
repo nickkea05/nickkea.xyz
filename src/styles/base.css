@@ -1,0 +1,232 @@
+@import 'tailwindcss';
+@import './fonts.css';
+@import './tokens.css';
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: 100%;
+    line-height: 1.6;
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    min-height: 100dvh;
+  }
+
+  #root {
+    position: relative;
+    isolation: isolate;
+  }
+
+  /* A fine static grid behind the top of the page, fading out before the content gets dense. */
+  #root::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: min(42rem, 100%);
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 3rem 3rem;
+    background-position: center top;
+    mask-image: radial-gradient(ellipse 70% 100% at 50% 0%, black 10%, transparent 80%);
+  }
+
+  ::selection {
+    background: var(--selection);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--separator) transparent;
+  }
+
+  :focus {
+    outline: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* 16px minimum stops iOS Safari zooming on focus. */
+  input,
+  textarea,
+  select {
+    font-size: max(16px, 1em);
+  }
+
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family: var(--font-mono);
+  }
+
+  @supports (corner-shape: squircle) {
+    :where(*) {
+      corner-shape: squircle;
+    }
+    .rounded-pill {
+      corner-shape: round;
+    }
+  }
+}
+
+@layer components {
+  /*
+   * Materials: surfaces that float above others (layers, palette, menus) and nothing else.
+   * Never stack one material on another.
+   */
+  .material-thin,
+  .material-regular,
+  .material-thick {
+    box-shadow:
+      inset 0 0.5px 0 var(--material-highlight),
+      inset 0 0 0 0.5px var(--material-edge),
+      var(--float-shadow);
+  }
+
+  .material-thin {
+    background: var(--material-thin);
+    -webkit-backdrop-filter: var(--material-thin-blur);
+    backdrop-filter: var(--material-thin-blur);
+  }
+
+  .material-regular {
+    background: var(--material-regular);
+    -webkit-backdrop-filter: var(--material-regular-blur);
+    backdrop-filter: var(--material-regular-blur);
+  }
+
+  .material-thick {
+    background: var(--material-thick);
+    -webkit-backdrop-filter: var(--material-thick-blur);
+    backdrop-filter: var(--material-thick-blur);
+    box-shadow:
+      inset 0 0.5px 0 var(--material-highlight),
+      inset 0 0 0 0.5px var(--material-edge),
+      var(--float-shadow-lg);
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .material-thin,
+    .material-regular {
+      background: var(--surface-1);
+    }
+    .material-thick {
+      background: var(--surface-2);
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .material-thin,
+    .material-regular {
+      background: var(--surface-1);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+    .material-thick {
+      background: var(--surface-2);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    .material-thin,
+    .material-regular,
+    .material-thick {
+      background: var(--surface-1);
+      box-shadow:
+        inset 0 0 0 1px var(--fg-tertiary),
+        var(--float-shadow);
+    }
+  }
+}
+
+@utility hairline-t {
+  box-shadow: inset 0 var(--hairline) 0 var(--separator);
+}
+
+@utility hairline-b {
+  box-shadow: inset 0 calc(var(--hairline) * -1) 0 var(--separator);
+}
+
+@utility measure {
+  max-width: var(--measure);
+}
+
+/* A link inside running text, styled like reader links. */
+@utility inline-link {
+  color: var(--accent);
+  text-decoration-line: underline;
+  text-decoration-thickness: from-font;
+  text-decoration-color: color-mix(in oklab, var(--accent) 35%, transparent);
+  text-underline-offset: 0.18em;
+  transition: text-decoration-color 150ms ease;
+  @media (hover: hover) {
+    &:hover {
+      text-decoration-color: var(--accent);
+    }
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Near-instant press, eased release, quiet color shift on hover. Anything tappable gets this. */
+@utility pressable {
+  transition-property: transform, color, background-color, opacity;
+  transition-duration: var(--duration-press), 150ms, 150ms, 150ms;
+  transition-timing-function: var(--ease-out), ease, ease, ease;
+  touch-action: manipulation;
+  user-select: none;
+  &:active {
+    transform: scale(0.97);
+    transition-duration: 80ms, 150ms, 150ms, 150ms;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &:active {
+      transform: none;
+    }
+  }
+}
+
+/* An entry opened from its row: the title morphs in, everything else on the page fades. */
+@keyframes arrive-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.arrive-around-title > :not(header),
+.arrive-around-title > header > :not(:has(h1)) {
+  animation: arrive-fade var(--duration-base) var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 160ms !important;
+  }
+}

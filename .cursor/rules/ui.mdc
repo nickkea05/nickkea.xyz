@@ -1,0 +1,40 @@
+---
+description: UI hard rules for the personal workbench site
+alwaysApply: true
+---
+
+# UI rules
+
+## Content
+- Never invent content: no projects, bios, posts, quotes, stats, tools, testimonials, or placeholder copy.
+- `/content/*.json` ships empty. Empty values render nothing. Every surface must look intentional when empty.
+- Section names come from `content/site.json › labels`, never hard-coded.
+- Fake data only in `src/lib/__fixtures__.ts`, dev only, excluded from production.
+
+## Anti-gimmick
+Motion only when it explains a spatial relationship or a state change. Never:
+- marquees, tickers, auto-scrolling or looping ambient animation
+- live clocks, "currently playing", status dots, widgets that exist to look alive
+- custom cursors, cursor-follow spotlights, magnetic buttons
+- typewriter / scramble / glitch text, blinking cursors
+- grain, noise, scanlines, gradient blobs, glow, particles, 3D heroes, WebGL backgrounds
+- scroll-jacking, decorative parallax, scroll-triggered fade-in on every block
+- bento-grid dashboards of widgets
+- emoji or decorative icons as filler
+
+If unsure whether something is a gimmick, it is. Leave it out and ask.
+
+## Styling
+- Tokens only. No raw hex (or rgb/hsl literals) outside `src/styles/tokens.css`.
+- Never `transition: all` (or Tailwind `transition-all`). List exact properties.
+- Movement and size change animate only `transform`, `opacity`, `filter`. Never animate layout properties (`width`, `height`, `top`, `left`, `margin`, `padding`). Quiet hover color shifts (`color`, `background-color`) are the only exception.
+- Tappable elements use the `pressable` utility (it owns `transition-property`; don't stack Tailwind `transition-*` on it).
+- Enter animations use ease-out or springs, never ease-in. UI responses under 300ms.
+- Respect `prefers-reduced-motion` (opacity only) and `prefers-reduced-transparency` (solid materials).
+- Hover styles only inside `(hover: hover)`.
+
+## Process
+- `apple-design` skill governs; note conflicts with other skills.
+- Run `pick-ui-library` before adding any dependency not in SPEC.md §2.
+- After every visual change, screenshot with the Playwright MCP at 390 / 768 / 1440 in light and dark, and look at the screenshots before calling it done.
+- Pull current docs via Context7 before writing against Tailwind v4, motion, base-ui, React Router, Vaul.

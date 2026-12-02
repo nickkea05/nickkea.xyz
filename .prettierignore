@@ -1,0 +1,10 @@
+dist
+node_modules
+package-lock.json
+skills-lock.json
+.agents
+docs
+SPEC.md
+test-results
+playwright-report
+.playwright-mcp

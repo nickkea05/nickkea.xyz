@@ -1,0 +1,156 @@
+/*
+ * Long-form reader for Substack posts. Text holds the 65ch measure on the left; images and
+ * figures may run past it into the rest of the layer.
+ */
+.reader {
+  display: grid;
+  grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr);
+  font-size: var(--text-headline);
+  line-height: 1.7;
+  letter-spacing: -0.003em;
+  color: var(--fg);
+  overflow-wrap: break-word;
+  hanging-punctuation: first;
+}
+
+.reader > * {
+  grid-column: 1;
+  margin-block: 0 1.15em;
+}
+
+.reader
+  > :where(figure, picture, div:has(img), p:has(> img:only-child), p:has(> a:only-child > img)) {
+  grid-column: 1 / -1;
+  max-width: 56rem;
+  margin-block: 0.75em 1.75em;
+}
+
+.reader img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+
+.reader figcaption {
+  margin-top: 0.75em;
+  max-width: var(--measure);
+  font-size: var(--text-footnote);
+  line-height: 1.45;
+  color: var(--fg-tertiary);
+}
+
+.reader :where(h1, h2, h3, h4) {
+  margin-block: 1.8em 0.6em;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.reader :where(h1, h2) {
+  font-size: var(--text-title-2);
+  letter-spacing: var(--text-title-2--letter-spacing);
+}
+
+.reader h3 {
+  font-size: 1.1875em;
+}
+
+.reader h4 {
+  font-size: 1em;
+}
+
+.reader p {
+  text-wrap: pretty;
+}
+
+.reader a {
+  color: var(--accent);
+  text-decoration-line: underline;
+  text-decoration-thickness: from-font;
+  text-decoration-color: color-mix(in oklab, var(--accent) 35%, transparent);
+  text-underline-offset: 0.18em;
+  transition: text-decoration-color 150ms ease;
+}
+
+@media (hover: hover) {
+  .reader a:hover {
+    text-decoration-color: var(--accent);
+  }
+}
+
+.reader blockquote {
+  padding-inline-start: 1.1em;
+  border-inline-start: 2px solid var(--separator);
+  color: var(--fg-secondary);
+}
+
+.reader blockquote > :last-child,
+.reader li > :last-child {
+  margin-bottom: 0;
+}
+
+.reader :where(ul, ol) {
+  padding-inline-start: 1.35em;
+}
+
+.reader ul {
+  list-style: disc;
+}
+
+.reader ol {
+  list-style: decimal;
+}
+
+.reader li {
+  margin-block: 0.35em;
+  padding-inline-start: 0.2em;
+}
+
+.reader li::marker {
+  color: var(--fg-tertiary);
+}
+
+.reader hr {
+  width: 100%;
+  height: var(--hairline);
+  margin-block: 2.25em;
+  border: 0;
+  background: var(--separator);
+}
+
+.reader :where(code, kbd, samp) {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+}
+
+.reader :not(pre) > code {
+  padding: 0.1em 0.35em;
+  border-radius: calc(var(--r-sm) * 0.6);
+  background: var(--surface-2);
+}
+
+.reader pre {
+  overflow-x: auto;
+  padding: 1em 1.15em;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  font-size: var(--text-footnote);
+  line-height: 1.6;
+  overscroll-behavior-x: contain;
+}
+
+.reader table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: var(--text-callout);
+}
+
+.reader :where(th, td) {
+  padding: 0.5em 0.9em 0.5em 0;
+  border-bottom: var(--hairline) solid var(--separator);
+  text-align: start;
+}

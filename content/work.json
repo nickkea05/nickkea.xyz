@@ -1,0 +1,93 @@
+{
+  "items": [
+    {
+      "slug": "cadi",
+      "title": "cadi",
+      "role": "co-founder",
+      "period": "2026 –",
+      "status": "building",
+      "featured": true,
+      "oneliner": "golf, in the details. a taste app for the courses you've played.",
+      "body": [
+        "cadi is a taste-curation app for golf. rate the courses you've played, see where your circle has been, and build a golf identity worth showing.",
+        "the thesis is that taste, course access and prestige are social currencies in golf. it's a really social, lifestyle-heavy sport, so where you've played matters. strava and beli took logging and ratings and made them social. cadi does that for golf.",
+        "the goal is to be the social app for golf, and to build the most comprehensive and valuable consumer-oriented database in golf.",
+        "it's the biggest thing i'm working on."
+      ],
+      "stack": ["react native", "consumer", "golf"],
+      "links": [{ "label": "cadigolf.app", "url": "https://cadigolf.app" }],
+      "media": [
+        {
+          "src": "/media/work/cadi-profile.png",
+          "frame": "phone",
+          "alt": "cadi profile screen: handicap, top state, followers and a map of courses played",
+          "width": 470,
+          "height": 1024
+        }
+      ],
+      "visibility": "public"
+    },
+    {
+      "slug": "btc-15m-latency",
+      "title": "15m btc latency model",
+      "role": "solo",
+      "period": "2026",
+      "status": "research",
+      "featured": true,
+      "oneliner": "spot moves first. the orderbook catches up. this lives in the gap.",
+      "body": [
+        "polymarket runs 15-minute btc up or down markets. they reprice off spot, but not instantly, and for a few hundred milliseconds after binance moves, the book is quoting a price that's already stale.",
+        "i started by reverse engineering [gabagool22](https://polymarket.com/@gabagool22), a bot on polymarket.",
+        "this model streams binance directly, reads the polymarket clob orderbook alongside it, and fires when the gap is wide enough to matter. an internal balancer hedges every position against the other side so i don't end up holding too much of one side.",
+        "backtesting was built in python. the live version was rust, for speed.",
+        "the edge was real and it made some money, but it got arbed out once the platform added taker fees."
+      ],
+      "stack": ["python", "rust", "websockets", "binance", "polymarket clob", "market structure"],
+      "links": [],
+      "visibility": "public"
+    },
+    {
+      "slug": "keyrmx",
+      "title": "keyrmx",
+      "role": "solo",
+      "period": "2026 –",
+      "status": "building",
+      "featured": true,
+      "oneliner": "an rmx drum roll unit, coded into a laptop keyboard.",
+      "body": [
+        "kick, snare, clap and hat repeats, synced to rekordbox and triggered mid-mix from the keyboard. it's the kind of effect that usually lives on a $1k piece of hardware. this is my workaround until i own one.",
+        "i built it because i wanted it in my own sets. midi pad support is next, so knobs can handle pitch and volume.",
+        "most of what i've built has been for other people. this one is for me."
+      ],
+      "stack": ["desktop", "rekordbox", "ableton link", "music"],
+      "links": [],
+      "media": [
+        {
+          "src": "/media/work/keyrmx.png",
+          "alt": "keyrmx window: isolate fx knobs, a scene fx ring, and kick, snare, clap and hi hat pads",
+          "width": 980,
+          "height": 441
+        }
+      ],
+      "visibility": "public"
+    },
+    {
+      "slug": "ai-consultancy",
+      "title": "ai automation consultancy",
+      "role": "co-founder",
+      "period": "a few summers ago",
+      "status": "archived",
+      "featured": false,
+      "oneliner": "wiring ai automations and seo into small businesses.",
+      "body": [
+        "i ran a small consultancy with a guy from michigan, setting up ai automations and seo for small businesses.",
+        "it was modest in scale while i was there, but it was the first time i shipped something other people actually used.",
+        "the real product was never the automation. it was showing an owner which hours of their week a model could quietly take back.",
+        "after i left, the idea was remodeled as [yourstepahead.ai](https://yourstepahead.ai/)."
+      ],
+      "stack": ["automation", "seo", "b2b", "services"],
+      "links": [],
+      "visibility": "public"
+    }
+  ]
+}

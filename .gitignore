@@ -1,0 +1,49 @@
+# Dependencies
+node_modules
+
+# Build output
+dist
+dist-ssr
+*.tsbuildinfo
+.vite
+.eslintcache
+
+# Env (keys live here, never commit them)
+.env
+.env.*
+!.env.example
+*.local
+
+# Private lab tools: dev-only and kept out of this public repo
+src/lab/*
+!src/lab/_template/
+!src/lab/registry.ts
+content/lab.json
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+.tmp-*
+
+# Tests and tooling output
+test-results
+playwright-report
+coverage
+.playwright-mcp
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
